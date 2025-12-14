@@ -36,4 +36,9 @@ sealed class Screen(val route: String) {
 
     object About : Screen("about")
 
+    // Apple Music screens
+    object AppleMusicLogin : Screen("apple_music_login")
+    object AppleMusicLibrary : Screen("apple_music_library")
+    object AppleMusicSettings : Screen("apple_music_settings")
+
 }

@@ -13,16 +13,29 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SongEntity::class,
         AlbumEntity::class,
         ArtistEntity::class,
-        TransitionRuleEntity::class
+        TransitionRuleEntity::class,
+        AppleMusicSongEntity::class,
+        AppleMusicAlbumEntity::class,
+        AppleMusicArtistEntity::class,
+        AppleMusicPlaylistEntity::class,
+        AppleMusicPlaylistSongEntity::class
     ],
-    version = 9, // Incremented version for audio metadata cols
+    version = 10, // Added Apple Music entities
     exportSchema = false
 )
+@TypeConverters(AppleMusicConverters::class)
 abstract class PixelPlayDatabase : RoomDatabase() {
     abstract fun albumArtThemeDao(): AlbumArtThemeDao
     abstract fun searchHistoryDao(): SearchHistoryDao
     abstract fun musicDao(): MusicDao // Added MusicDao
     abstract fun transitionDao(): TransitionDao
+
+    // Apple Music DAOs
+    abstract fun appleMusicSongDao(): AppleMusicSongDao
+    abstract fun appleMusicAlbumDao(): AppleMusicAlbumDao
+    abstract fun appleMusicArtistDao(): AppleMusicArtistDao
+    abstract fun appleMusicPlaylistDao(): AppleMusicPlaylistDao
+    abstract fun appleMusicPlaylistSongDao(): AppleMusicPlaylistSongDao
 
     companion object {
         val MIGRATION_3_4 = object : Migration(3, 4) {
@@ -47,6 +60,13 @@ abstract class PixelPlayDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE songs ADD COLUMN mime_type TEXT")
                 db.execSQL("ALTER TABLE songs ADD COLUMN bitrate INTEGER")
                 db.execSQL("ALTER TABLE songs ADD COLUMN sample_rate INTEGER")
+            }
+        }
+
+        val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Migration for adding Apple Music entities
+                // No schema changes needed for existing tables
             }
         }
     }

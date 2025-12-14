@@ -31,6 +31,9 @@ import com.theveloper.pixelplay.presentation.screens.MashupScreen
 import com.theveloper.pixelplay.presentation.screens.NavBarCornerRadiusScreen
 import com.theveloper.pixelplay.presentation.screens.PlaylistDetailScreen
 import com.theveloper.pixelplay.presentation.screens.AboutScreen
+import com.theveloper.pixelplay.presentation.screens.AppleMusicLibraryScreen
+import com.theveloper.pixelplay.presentation.screens.AppleMusicLoginScreen
+import com.theveloper.pixelplay.presentation.screens.AppleMusicSettingsScreen
 import com.theveloper.pixelplay.presentation.screens.SearchScreen
 import com.theveloper.pixelplay.presentation.screens.StatsScreen
 import com.theveloper.pixelplay.presentation.screens.SettingsScreen
@@ -239,6 +242,43 @@ fun AppNavigation(
             ) {
                 AboutScreen(
                     navController = navController,
+                    onNavigationIconClick = { navController.popBackStack() }
+                )
+            }
+            composable(
+                Screen.AppleMusicLogin.route,
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { enterTransition() },
+                popExitTransition = { exitTransition() },
+            ) {
+                AppleMusicLoginScreen(
+                    navController = navController,
+                    onNavigationIconClick = { navController.popBackStack() }
+                )
+            }
+            composable(
+                Screen.AppleMusicSettings.route,
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { enterTransition() },
+                popExitTransition = { exitTransition() },
+            ) {
+                AppleMusicSettingsScreen(
+                    navController = navController,
+                    onNavigationIconClick = { navController.popBackStack() }
+                )
+            }
+            composable(
+                Screen.AppleMusicLibrary.route,
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { enterTransition() },
+                popExitTransition = { exitTransition() },
+            ) {
+                AppleMusicLibraryScreen(
+                    navController = navController,
+                    playerViewModel = playerViewModel,
                     onNavigationIconClick = { navController.popBackStack() }
                 )
             }

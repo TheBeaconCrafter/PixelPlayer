@@ -389,6 +389,53 @@ fun SettingsScreen(
 
             item(key = "spacer_1") { Spacer(modifier = Modifier.height(16.dp)) }
 
+            item(key = "apple_music_section") {
+                // Apple Music section
+                SettingsSection(
+                    title = "Apple Music",
+                    icon = {
+                        Text(
+                            text = "",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = Color(0xFFFC3C44)
+                        )
+                    }
+                ) {
+                    Column(modifier = Modifier.clip(shape = RoundedCornerShape(24.dp))) {
+                        val appleMusicViewModel: AppleMusicViewModel = hiltViewModel()
+                        val isAuthenticated by appleMusicViewModel.isAuthenticated.collectAsState()
+
+                        SettingsItem(
+                            title = if (isAuthenticated) "Apple Music Account" else "Connect Apple Music",
+                            subtitle = if (isAuthenticated) "Manage your Apple Music account and settings" else "Sign in to access your Apple Music library",
+                            leadingIcon = {
+                                Text(
+                                    text = "",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = Color(0xFFFC3C44)
+                                )
+                            },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.ChevronRight,
+                                    contentDescription = "Navigate",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            onClick = {
+                                if (isAuthenticated) {
+                                    navController.navigate(Screen.AppleMusicSettings.route)
+                                } else {
+                                    navController.navigate(Screen.AppleMusicLogin.route)
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+
+            item(key = "spacer_apple_music") { Spacer(modifier = Modifier.height(16.dp)) }
+
             item(key = "appearance_section") {
                 // Sección de apariencia
                 SettingsSection(
