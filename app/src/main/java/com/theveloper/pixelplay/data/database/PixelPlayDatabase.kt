@@ -23,6 +23,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     version = 10, // Added Apple Music entities
     exportSchema = false
 )
+@TypeConverters(AppleMusicConverters::class)
 abstract class PixelPlayDatabase : RoomDatabase() {
     abstract fun albumArtThemeDao(): AlbumArtThemeDao
     abstract fun searchHistoryDao(): SearchHistoryDao
@@ -59,6 +60,13 @@ abstract class PixelPlayDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE songs ADD COLUMN mime_type TEXT")
                 db.execSQL("ALTER TABLE songs ADD COLUMN bitrate INTEGER")
                 db.execSQL("ALTER TABLE songs ADD COLUMN sample_rate INTEGER")
+            }
+        }
+
+        val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Migration for adding Apple Music entities
+                // No schema changes needed for existing tables
             }
         }
     }

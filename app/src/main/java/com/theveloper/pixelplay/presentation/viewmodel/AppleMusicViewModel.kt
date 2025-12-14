@@ -7,6 +7,13 @@ import com.theveloper.pixelplay.data.auth.AppleMusicAuthManager
 import com.theveloper.pixelplay.data.database.AppleMusicSongEntity
 import com.theveloper.pixelplay.data.model.*
 import com.theveloper.pixelplay.presentation.viewmodel.PlayerViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import timber.log.Timber
+import javax.inject.Inject
 
 // Extension function to convert database entity to API model
 private fun AppleMusicSongEntity.toApiModel(): AppleMusicSong {
@@ -40,13 +47,6 @@ private fun AppleMusicSongEntity.toApiModel(): AppleMusicSong {
         relationships = null
     )
 }
-import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import timber.log.Timber
-import javax.inject.Inject
 
 @HiltViewModel
 class AppleMusicViewModel @Inject constructor(

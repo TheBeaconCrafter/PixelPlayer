@@ -10,8 +10,6 @@ import androidx.room.Room
 import coil.ImageLoader
 import com.theveloper.pixelplay.PixelPlayApplication
 import com.theveloper.pixelplay.data.database.*
-
-@TypeConverters(AppleMusicConverters::class)
 import com.theveloper.pixelplay.data.preferences.UserPreferencesRepository
 import com.theveloper.pixelplay.data.preferences.dataStore
 import com.theveloper.pixelplay.data.media.SongMetadataEditor
@@ -77,7 +75,8 @@ object AppModule {
         ).addMigrations(
             PixelPlayDatabase.MIGRATION_3_4,
             PixelPlayDatabase.MIGRATION_4_5,
-            PixelPlayDatabase.MIGRATION_6_7
+            PixelPlayDatabase.MIGRATION_6_7,
+            PixelPlayDatabase.MIGRATION_9_10
         )
             .fallbackToDestructiveMigration()
             .build()
@@ -266,17 +265,22 @@ object AppModule {
      */
     @Provides
     @Singleton
+    @Provides
+    fun provideAppleMusicRepositoryImpl(apiService: AppleMusicApiService): AppleMusicRepositoryImpl {
+        return AppleMusicRepositoryImpl(apiService)
+    }
+
+    @Singleton
+    @Provides
     fun provideAppleMusicRepository(
-        apiService: AppleMusicApiService,
+        impl: AppleMusicRepositoryImpl,
         preferences: AppleMusicPreferences
     ): AppleMusicRepository {
-        val repository = AppleMusicRepositoryImpl(apiService)
-
         // Initialize repository with stored tokens
-        repository.setAuthToken(preferences.getAuthTokenSync())
-        repository.setRefreshToken(preferences.getRefreshTokenSync())
+        impl.setAuthToken(preferences.getAuthTokenSync())
+        impl.setRefreshToken(preferences.getRefreshTokenSync())
 
-        return repository
+        return impl
     }
 
     /**
